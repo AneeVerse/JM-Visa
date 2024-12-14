@@ -95,7 +95,7 @@ const VisaCategories = () => {
           {/* Horizontal Scroll Section */}
           <div
             ref={scrollContainerRef}
-            className="flex gap-8 overflow-x-auto scroll-smooth px-4 pb-4"
+            className="flex gap-8 overflow-x-auto scroll-smooth pb-4"
             style={{
               scrollbarWidth: "none", // Hide scrollbar in Firefox
               msOverflowStyle: "none", // Hide scrollbar in IE/Edge
