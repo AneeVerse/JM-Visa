@@ -74,7 +74,7 @@ const MediaTestimonials = () => {
           </div>
           {/* Highlight grid - horizontal scroll on mobile */}
           <div 
-            className="flex sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 overflow-x-auto pb-4 sm:pb-0 scroll-smooth -mx-5 sm:mx-0 px-5 sm:px-0 hide-scrollbar"
+            className="flex sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible py-3 sm:py-4 scroll-smooth -mx-5 sm:mx-0 px-5 sm:px-0 hide-scrollbar"
             style={{
               scrollbarWidth: "none", // Hide scrollbar in Firefox
               msOverflowStyle: "none", // Hide scrollbar in IE/Edge
@@ -85,7 +85,7 @@ const MediaTestimonials = () => {
               return (
                 <div
                   key={testimonial.id}
-                  className="relative aspect-[9/16] rounded-2xl overflow-hidden shadow-md bg-black/80 cursor-pointer transition-transform hover:scale-[1.01] flex-shrink-0 w-[140px] sm:w-full"
+                  className="relative aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden shadow-md bg-black border-2 border-black hover:border-blue-500 cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl flex-shrink-0 w-[140px] sm:w-full"
                   onClick={() => setSelectedIndex(originalIndex)}
                 >
                   <video

@@ -245,7 +245,7 @@ const InstagramReelsSection = () => {
               {REELS_DATA.map((reel) => (
                 <div
                   key={reel.id}
-                  className="reel-card snap-start flex-shrink-0 w-[245px] sm:w-[260px] lg:w-[270px] h-[465px] sm:h-[485px] lg:h-[500px] rounded-3xl overflow-hidden bg-black border-2 border-transparent hover:border-blue-500 shadow-md hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-1.5 transition-all duration-300 ease-out cursor-pointer relative group flex flex-col [transform:translateZ(0)] [backface-visibility:hidden] will-change-transform"
+                  className="reel-card snap-start flex-shrink-0 w-[245px] sm:w-[260px] lg:w-[270px] h-[465px] sm:h-[485px] lg:h-[500px] rounded-3xl overflow-hidden bg-black border-2 border-black hover:border-blue-500 shadow-md hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-1.5 transition-all duration-300 ease-out cursor-pointer relative group flex flex-col [transform:translateZ(0)] [backface-visibility:hidden] will-change-transform"
                 >
                   {/* Full-bleed video frame with overflow-hidden */}
                   <div className="relative w-full h-full overflow-hidden bg-black rounded-3xl [transform:translateZ(0)]">
