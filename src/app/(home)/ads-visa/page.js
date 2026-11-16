@@ -2,12 +2,14 @@
 import { useCallback } from 'react';
 import Image from 'next/image';
 import Script from 'next/script';
-import { FaPhoneAlt, FaWhatsapp, FaPlane, FaUserTie, FaGlobe, FaClock } from 'react-icons/fa';
+import { FaPhoneAlt, FaWhatsapp, FaPlane } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import AdsVisaHero from '../../../components/adsVisa/AdsVisaHero';
+import AdsVisaWhyChooseUsSection from '../../../components/adsVisa/AdsVisaWhyChooseUsSection';
 import CountryCardsSection from '../../../components/adsVisa/CountryCardsSection';
 import FeedbackReviewComponent from '../../../components/home/FeedbackReviewComponent';
 import VisitorTracker from '../../../components/common/VisitorTracker';
+import StickyWhatsAppButton from '../../../components/common/StickyWhatsAppButton';
 
 const AdsVisaPage = () => {
   const scrollToCountryCards = useCallback(() => {
@@ -18,7 +20,7 @@ const AdsVisaPage = () => {
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-white">
+    <div className="min-h-screen overflow-x-hidden bg-white pb-20 sm:pb-8">
       {/* Google tag (gtag.js) */}
       <Script
         async
@@ -40,73 +42,8 @@ const AdsVisaPage = () => {
       {/* Hero Section */}
       <AdsVisaHero onBookingClick={scrollToCountryCards} />
 
-      {/* Feature Cards Section */}
-      <div className="relative z-30 bg-white pt-12 pb-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
-              Why Choose <span className="text-blue-600">JM Visa Services?</span>
-            </h2>
-            <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-              Transparent, professional guidance for visa applicants with step-by-step assistance.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center"
-            >
-              <FaUserTie className="text-blue-600 text-3xl mb-4 mx-auto" />
-              <h4 className="font-semibold text-gray-900 mb-2">Expert Advisors</h4>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                Experienced consultants providing clear, step-by-step guidance tailored to your travel category.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center"
-            >
-              <FaGlobe className="text-green-600 text-3xl mb-4 mx-auto" />
-              <h4 className="font-semibold text-gray-900 mb-2">100+ Countries</h4>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                Consultation support for UK, USA, Schengen Europe, Canada, Australia, and worldwide destinations.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center"
-            >
-              <FaClock className="text-purple-600 text-3xl mb-4 mx-auto" />
-              <h4 className="font-semibold text-gray-900 mb-2">Fast Turnaround</h4>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                Prompt document verification and timely processing to prevent delays in your application.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center"
-            >
-              <FaWhatsapp className="text-green-500 text-3xl mb-4 mx-auto" />
-              <h4 className="font-semibold text-gray-900 mb-2">WhatsApp Support</h4>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                Dedicated WhatsApp support for fast answers and real-time updates on your consultation.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </div>
+      {/* Feature Cards / Why Choose Us Section */}
+      <AdsVisaWhyChooseUsSection />
 
       {/* Popular Country Cards Section */}
       <CountryCardsSection />
@@ -214,6 +151,9 @@ const AdsVisaPage = () => {
           </div>
         </div>
       </div>
+
+      {/* Sticky Bottom WhatsApp Button */}
+      <StickyWhatsAppButton message="Hi, I am interested in visa consultation" />
     </div>
   );
 };

@@ -54,8 +54,8 @@ const FloatingActionButton = () => {
     };
   }, [isModalOpen]);
 
-  // Hide on studio pages
-  if (pathname?.startsWith('/studio')) {
+  // Hide on studio and ads landing pages
+  if (pathname?.startsWith('/studio') || pathname?.startsWith('/ads-')) {
     return null;
   }
 

@@ -2,7 +2,6 @@
 
 import { useState, useCallback } from 'react';
 import Script from 'next/script';
-import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 import AdsUkHero from '../../../components/adsUk/AdsUkHero';
 import UkServicesSection from '../../../components/adsUk/UkServicesSection';
 import UkWhatWeHelpSection from '../../../components/adsUk/UkWhatWeHelpSection';
@@ -12,7 +11,9 @@ import UkReviewsSection from '../../../components/adsUk/UkReviewsSection';
 import UkFaqSection from '../../../components/adsUk/UkFaqSection';
 import UkFinalCtaSection from '../../../components/adsUk/UkFinalCtaSection';
 import UkCardPopupForm from '../../../components/adsUk/UkCardPopupForm';
+import FeedbackReviewComponent from '../../../components/home/FeedbackReviewComponent';
 import VisitorTracker from '../../../components/common/VisitorTracker';
+import StickyWhatsAppButton from '../../../components/common/StickyWhatsAppButton';
 
 export default function AdsUkPage() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -35,7 +36,7 @@ export default function AdsUkPage() {
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-white text-gray-900">
+    <div className="min-h-screen overflow-x-hidden bg-white text-gray-900 pb-20 sm:pb-8">
       {/* Google tag (gtag.js) */}
       <Script
         async
@@ -77,7 +78,8 @@ export default function AdsUkPage() {
       />
 
       {/* Real Reviews & Testimonials Section */}
-      <UkReviewsSection />
+      {/* <UkReviewsSection /> */}
+      <FeedbackReviewComponent />
 
       {/* UK Tourist Visa FAQs Section */}
       <UkFaqSection
@@ -98,31 +100,8 @@ export default function AdsUkPage() {
         serviceFlag="/images/flags/gb.webp"
       />
 
-      {/* Mobile Sticky Quick CTA Bar for High Ads Conversion */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-2.5 flex items-center justify-between gap-3 sm:hidden shadow-2xl">
-        <a
-          href="https://wa.me/919321315524?text=Hi%2C%20I%20am%20interested%20in%20UK%20tourist%20visa%20consultation"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-1 flex items-center justify-center gap-1.5 bg-emerald-600 text-white font-bold py-2.5 px-3 rounded-xl text-xs shadow"
-        >
-          <FaWhatsapp className="text-base" />
-          <span>WhatsApp</span>
-        </a>
-        <a
-          href="tel:+919321315524"
-          className="flex-1 flex items-center justify-center gap-1.5 bg-blue-600 text-white font-bold py-2.5 px-3 rounded-xl text-xs shadow"
-        >
-          <FaPhoneAlt className="text-xs" />
-          <span>Call Us</span>
-        </a>
-        <button
-          onClick={() => openConsultationPopup('Tourist Visa (Holidays & Sightseeing)')}
-          className="flex-1 bg-indigo-600 text-white font-bold py-2.5 px-3 rounded-xl text-xs shadow text-center"
-        >
-          Apply Now
-        </button>
-      </div>
+      {/* Sticky Bottom WhatsApp Button */}
+      <StickyWhatsAppButton message="Hi, I am interested in UK tourist visa consultation" />
     </div>
   );
 }

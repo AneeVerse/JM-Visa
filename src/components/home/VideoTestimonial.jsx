@@ -90,6 +90,14 @@ const MediaTestimonials = () => {
                 >
                   <video
                     src={testimonial.mediaUrl}
+                    data-local-src={testimonial.localMediaUrl || testimonial.mediaUrl}
+                    onError={(e) => {
+                      const local = e.currentTarget.getAttribute("data-local-src");
+                      if (local && e.currentTarget.src !== local) {
+                        e.currentTarget.src = local;
+                        e.currentTarget.load();
+                      }
+                    }}
                     muted
                     loop
                     playsInline
@@ -138,6 +146,14 @@ const MediaTestimonials = () => {
               {testimonials[selectedIndex].type === "video" ? (
                 <video
                   src={testimonials[selectedIndex].mediaUrl}
+                  data-local-src={testimonials[selectedIndex].localMediaUrl || testimonials[selectedIndex].mediaUrl}
+                  onError={(e) => {
+                    const local = e.currentTarget.getAttribute("data-local-src");
+                    if (local && e.currentTarget.src !== local) {
+                      e.currentTarget.src = local;
+                      e.currentTarget.load();
+                    }
+                  }}
                   controls
                   autoPlay
                   className="w-full h-full rounded-xl object-contain"
@@ -145,6 +161,13 @@ const MediaTestimonials = () => {
               ) : (
                 <img
                   src={testimonials[selectedIndex].mediaUrl}
+                  data-local-src={testimonials[selectedIndex].localMediaUrl || testimonials[selectedIndex].mediaUrl}
+                  onError={(e) => {
+                    const local = e.currentTarget.getAttribute("data-local-src");
+                    if (local && e.currentTarget.src !== local) {
+                      e.currentTarget.src = local;
+                    }
+                  }}
                   alt={testimonials[selectedIndex].description}
                   className="w-full h-full max-w-fit rounded-xl mx-auto object-contain"
                 />

@@ -1,4 +1,3 @@
-import nodemailer from 'nodemailer';
 import env from '../../../config/env';
 import { enforceRateLimit, attachRateLimitCookie } from '../../../utils/rateLimit';
 import { verifyRecaptchaToken } from '../../../utils/verifyRecaptcha';
@@ -46,15 +45,6 @@ export const POST = async (req) => {
         );
       }
     }
-
-    // Nodemailer transporter setup
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: env.NEXT_PUBLIC_EMAIL_USER,
-        pass: env.NEXT_PUBLIC_EMAIL_APP_PASS,
-      },
-    });
 
     // Email content for Terms and Conditions consent
     const emailContent = `
@@ -196,14 +186,6 @@ export const POST = async (req) => {
 </html>
     `;
 
-    // Email options
-    const mailOptions = {
-      from: `"JM Visa Services" <${env.NEXT_PUBLIC_EMAIL_USER}>`,
-      to: email,
-      subject: 'Consent for Visa Application Services',
-      html: emailContent,
-    };
-
     // Aggressive IST time function
     const getIndianTime = () => {
       const now = new Date();
@@ -225,8 +207,45 @@ export const POST = async (req) => {
 
     const indianTime = getIndianTime();
 
-    // Send the email
-    await transporter.sendMail(mailOptions);
+    // Send the email via Resend
+    const resendApiKey = env.RESEND_API_KEY || process.env.RESEND_API_KEY;
+
+    const sendResendEmail = async (fromAddress) => {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: fromAddress,
+          to: [email],
+          subject: 'Consent for Visa Application Services',
+          html: emailContent,
+        }),
+      });
+      const data = await res.json();
+      return { ok: res.ok, status: res.status, data };
+    };
+
+    // Try primary sender first, fall back to onboarding@resend.dev if custom domain is not yet verified
+    const primaryFrom = process.env.RESEND_FROM_EMAIL || `"JM Visa Services" <${env.NEXT_PUBLIC_EMAIL_USER || 'info@jmvisaservices.com'}>`;
+    let resendResult = await sendResendEmail(primaryFrom);
+
+    if (!resendResult.ok) {
+      console.warn('Primary Resend sender failed:', resendResult.data?.message || resendResult.data);
+      if (resendResult.data?.message?.toLowerCase().includes('domain') || resendResult.status === 403) {
+        console.log('Retrying with Resend onboarding sender...');
+        resendResult = await sendResendEmail('JM Visa Services <onboarding@resend.dev>');
+      }
+    }
+
+    if (!resendResult.ok) {
+      console.error('Resend delivery failed:', resendResult.data);
+      throw new Error(resendResult.data?.message || 'Failed to send email via Resend');
+    }
+
+    console.log('Terms consent email sent successfully via Resend. ID:', resendResult.data?.id);
 
     // Send to Google Sheets
     try {
@@ -259,7 +278,7 @@ export const POST = async (req) => {
     console.error('Error sending email:', error.message);
 
     return new Response(
-      JSON.stringify({ success: false, message: 'Error sending email!' }),
+      JSON.stringify({ success: false, message: error?.message || 'Error sending email!' }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }

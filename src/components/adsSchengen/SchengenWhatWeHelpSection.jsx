@@ -79,7 +79,7 @@ const SchengenWhatWeHelpSection = ({ onCtaClick }) => {
                 }`}
               >
                 <div>
-                  <div className={`w-13 h-13 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-2xl border ${item.iconColor} mb-5 shadow-sm`}>
+                  <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl border ${item.iconColor} mb-5 shadow-sm shrink-0`}>
                     <Icon />
                   </div>
 

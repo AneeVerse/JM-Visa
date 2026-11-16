@@ -113,6 +113,13 @@ const CountrySelector = () => {
                 {/* Landmark Image */}
                 <img
                   src={country.landmark}
+                  data-local-src={country.localLandmark || country.landmark}
+                  onError={(e) => {
+                    const local = e.currentTarget.getAttribute("data-local-src");
+                    if (local && e.currentTarget.src !== local) {
+                      e.currentTarget.src = local;
+                    }
+                  }}
                   alt={country.altName}
                   className="w-full h-32 md:h-[190px] object-cover"
                 />
@@ -125,6 +132,13 @@ const CountrySelector = () => {
                   {/* Flag */}
                   <img
                     src={country.flag}
+                    data-local-src={country.localFlag || country.flag}
+                    onError={(e) => {
+                      const local = e.currentTarget.getAttribute("data-local-src");
+                      if (local && e.currentTarget.src !== local) {
+                        e.currentTarget.src = local;
+                      }
+                    }}
                     alt={`${country.name} flag`}
                     className="w-10 h-10 rounded-full object-cover border border-gray-200"
                   />

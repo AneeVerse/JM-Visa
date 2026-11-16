@@ -9,6 +9,7 @@ const env = {
   NEXT_PUBLIC_EMAIL_USER: process.env.NEXT_PUBLIC_EMAIL_USER || 'info@jmvisaservices.com',
   NEXT_PUBLIC_EMAIL_APP_PASS: process.env.NEXT_PUBLIC_EMAIL_APP_PASS || 'gdwv vyog pcjn fhpo',
   NEXT_PUBLIC_EMAIL_RECEIVER: process.env.NEXT_PUBLIC_EMAIL_RECEIVER || 'info@jmvisaservices.com',
+  RESEND_API_KEY: process.env.RESEND_API_KEY || '',
 
   // Google reCAPTCHA
   NEXT_PUBLIC_RECAPTCHA_SITE_KEY: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '',

@@ -400,6 +400,13 @@ const CountryDetails = () => {
           <div className="lg:w-1/2 w-full max-w-[500px] mr-auto ml-auto md:mr-auto md:ml-auto h-[300px] rounded-lg overflow-hidden shadow-md">
             <img
               src={country.landmark}
+              data-local-src={country.localLandmark || country.landmark}
+              onError={(e) => {
+                const local = e.currentTarget.getAttribute("data-local-src");
+                if (local && e.currentTarget.src !== local) {
+                  e.currentTarget.src = local;
+                }
+              }}
               alt={country.altName}
               className="w-full h-full object-cover"
             />

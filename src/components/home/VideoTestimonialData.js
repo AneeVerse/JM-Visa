@@ -1,5 +1,5 @@
 // VideoTestimonialData.js
-const testimonials = [
+const rawTestimonials = [
   // New video
   { id: 46, type: "video", mediaUrl: "/videos/Timeline%202%20compress.mp4", description: "Client Testimonial - Timeline 2" },
   { id: 42, type: "video", mediaUrl: "/videos/jm%20visa%20video/1000242146.mp4", description: "Client Testimonial 0" },
@@ -55,4 +55,35 @@ const testimonials = [
   { id: 41, type: "image", mediaUrl: "/images/testimonials/client-8.jpg", description: "Client Review 26" },
 ];
 
-export default testimonials; 
+const IMAGEKIT_ENDPOINT =
+  process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT || 'https://ik.imagekit.io/k2gejsir0/public';
+
+// ImageKit free plan has strict video transformation limits, so videos default to local codebase
+const ENABLE_IMAGEKIT_VIDEOS = process.env.NEXT_PUBLIC_ENABLE_IMAGEKIT_VIDEOS === 'true';
+const ENABLE_IMAGEKIT_IMAGES = process.env.NEXT_PUBLIC_ENABLE_IMAGEKIT !== 'false';
+
+const testimonials = rawTestimonials.map((item) => {
+  const localUrl = item.mediaUrl;
+  const isVideo = item.type === 'video';
+
+  let finalUrl = localUrl;
+  if (isVideo) {
+    // Keep local codebase asset unless explicitly enabled
+    finalUrl = ENABLE_IMAGEKIT_VIDEOS && !localUrl.startsWith('http')
+      ? `${IMAGEKIT_ENDPOINT}${localUrl.startsWith('/') ? localUrl : `/${localUrl}`}`
+      : localUrl;
+  } else {
+    finalUrl = ENABLE_IMAGEKIT_IMAGES && !localUrl.startsWith('http')
+      ? `${IMAGEKIT_ENDPOINT}${localUrl.startsWith('/') ? localUrl : `/${localUrl}`}`
+      : localUrl;
+  }
+
+  return {
+    ...item,
+    mediaUrl: finalUrl,
+    localMediaUrl: localUrl,
+  };
+});
+
+export default testimonials;
+ 

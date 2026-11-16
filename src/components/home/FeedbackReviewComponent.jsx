@@ -284,9 +284,9 @@ const FeedbackReviewComponent = () => {
     <section className="py-12">
       <div className="container mx-auto px-4 sm:px-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-          <div>
-            <span className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-600 font-medium rounded-full text-sm mb-4">
+        <div className="flex flex-col sm:flex-row justify-between items-center sm:items-center gap-4 mb-8 text-center sm:text-left">
+          <div className="flex flex-col items-center sm:items-start">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-100 text-blue-600 font-medium rounded-full text-sm mb-3">
               ⭐ Feedback
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">
@@ -298,7 +298,7 @@ const FeedbackReviewComponent = () => {
             href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors text-sm"
+            className="px-6 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors text-sm shadow-sm"
           >
             Leave Review
           </a>

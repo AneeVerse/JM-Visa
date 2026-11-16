@@ -24,6 +24,14 @@ const TestimonialsPage = () => {
               {testimonial.type === "video" ? (
                 <video
                   src={testimonial.mediaUrl}
+                  data-local-src={testimonial.localMediaUrl || testimonial.mediaUrl}
+                  onError={(e) => {
+                    const local = e.currentTarget.getAttribute("data-local-src");
+                    if (local && e.currentTarget.src !== local) {
+                      e.currentTarget.src = local;
+                      e.currentTarget.load();
+                    }
+                  }}
                   muted
                   loop
                   autoPlay
@@ -33,6 +41,13 @@ const TestimonialsPage = () => {
               ) : (
                 <img
                   src={testimonial.mediaUrl}
+                  data-local-src={testimonial.localMediaUrl || testimonial.mediaUrl}
+                  onError={(e) => {
+                    const local = e.currentTarget.getAttribute("data-local-src");
+                    if (local && e.currentTarget.src !== local) {
+                      e.currentTarget.src = local;
+                    }
+                  }}
                   alt={testimonial.description}
                   className="w-full h-full object-cover"
                 />
@@ -75,6 +90,14 @@ const TestimonialsPage = () => {
                 {testimonials[selectedIndex].type === "video" ? (
                   <video
                     src={testimonials[selectedIndex].mediaUrl}
+                    data-local-src={testimonials[selectedIndex].localMediaUrl || testimonials[selectedIndex].mediaUrl}
+                    onError={(e) => {
+                      const local = e.currentTarget.getAttribute("data-local-src");
+                      if (local && e.currentTarget.src !== local) {
+                        e.currentTarget.src = local;
+                        e.currentTarget.load();
+                      }
+                    }}
                     controls
                     autoPlay
                     className="w-full h-full rounded-xl object-contain"
@@ -82,6 +105,13 @@ const TestimonialsPage = () => {
                 ) : (
                   <img
                     src={testimonials[selectedIndex].mediaUrl}
+                    data-local-src={testimonials[selectedIndex].localMediaUrl || testimonials[selectedIndex].mediaUrl}
+                    onError={(e) => {
+                      const local = e.currentTarget.getAttribute("data-local-src");
+                      if (local && e.currentTarget.src !== local) {
+                        e.currentTarget.src = local;
+                      }
+                    }}
                     alt={testimonials[selectedIndex].description}
                     className="w-full h-full max-w-fit rounded-xl mx-auto object-contain"
                   />

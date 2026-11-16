@@ -31,30 +31,30 @@ const AdsVisaHero = ({ onBookingClick }) => {
             </p>
 
             {/* Trust Indicators */}
-            <div className="flex flex-wrap gap-4 sm:gap-6 justify-center lg:justify-start text-xs sm:text-sm text-gray-700 font-medium pt-1">
-              <div className="flex items-center gap-1.5">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-4 sm:gap-6 justify-center lg:justify-start text-xs sm:text-sm text-gray-700 font-medium pt-1 max-w-sm sm:max-w-none mx-auto lg:mx-0">
+              <div className="flex items-center justify-center sm:justify-start gap-1.5">
                 <svg className="w-4 h-4 text-green-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span>WhatsApp Support</span>
+                <span className="truncate">WhatsApp Support</span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center justify-center sm:justify-start gap-1.5">
                 <svg className="w-4 h-4 text-green-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span>Quick Response</span>
+                <span className="truncate">Quick Response</span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center justify-center sm:justify-start gap-1.5">
                 <svg className="w-4 h-4 text-green-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span>10+ Years Experience</span>
+                <span className="truncate">10+ Years Experience</span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center justify-center sm:justify-start gap-1.5">
                 <svg className="w-4 h-4 text-green-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span>Multi‑Country Support</span>
+                <span className="truncate">Multi‑Country Support</span>
               </div>
             </div>
 

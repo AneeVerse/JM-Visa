@@ -6247,6 +6247,34 @@ const CountryData = {
  
 };
 
- 
+const IMAGEKIT_ENDPOINT =
+  process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT || 'https://ik.imagekit.io/k2gejsir0/public';
+
+const ENABLE_IMAGEKIT = process.env.NEXT_PUBLIC_ENABLE_IMAGEKIT !== 'false';
+
+const toImageKit = (url) => {
+  if (!url || typeof url !== 'string') return url;
+  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+  const path = url.startsWith('/') ? url : `/${url}`;
+  const encodedPath = path
+    .split('/')
+    .map((segment) => encodeURIComponent(decodeURIComponent(segment)))
+    .join('/');
+  return `${IMAGEKIT_ENDPOINT}${encodedPath}`;
+};
+
+// Map all flags and landmarks in CountryData to ImageKit CDN, preserving local fallbacks
+Object.keys(CountryData).forEach((category) => {
+  if (Array.isArray(CountryData[category])) {
+    CountryData[category].forEach((country) => {
+      country.localFlag = country.flag;
+      country.localLandmark = country.landmark;
+      if (ENABLE_IMAGEKIT) {
+        if (country.flag) country.flag = toImageKit(country.flag);
+        if (country.landmark) country.landmark = toImageKit(country.landmark);
+      }
+    });
+  }
+});
 
 export default CountryData;

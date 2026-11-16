@@ -176,22 +176,22 @@ const AdsUkHero = ({ onBookingClick, onSeeHowItWorksClick }) => {
               <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 text-center lg:text-left">
                 Trusted by 5,000+ Travellers
               </p>
-              <div className="flex flex-wrap gap-3 sm:gap-5 justify-center lg:justify-start text-xs sm:text-sm text-gray-800 font-medium">
-                <div className="flex items-center gap-1.5 bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-full border border-gray-200 shadow-sm">
-                  <FaWhatsapp className="w-4 h-4 text-green-500 shrink-0" />
-                  <span>WhatsApp Support</span>
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-4 justify-center lg:justify-start text-xs sm:text-sm text-gray-800 font-medium max-w-sm sm:max-w-none mx-auto lg:mx-0">
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 bg-white/80 backdrop-blur-sm px-2.5 sm:px-3 py-1.5 rounded-xl sm:rounded-full border border-gray-200 shadow-sm text-center sm:text-left">
+                  <FaWhatsapp className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-green-500 shrink-0" />
+                  <span className="truncate">WhatsApp Support</span>
                 </div>
-                <div className="flex items-center gap-1.5 bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-full border border-gray-200 shadow-sm">
-                  <FaCheckCircle className="w-4 h-4 text-blue-600 shrink-0" />
-                  <span>Quick Response</span>
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 bg-white/80 backdrop-blur-sm px-2.5 sm:px-3 py-1.5 rounded-xl sm:rounded-full border border-gray-200 shadow-sm text-center sm:text-left">
+                  <FaCheckCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 shrink-0" />
+                  <span className="truncate">Quick Response</span>
                 </div>
-                <div className="flex items-center gap-1.5 bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-full border border-gray-200 shadow-sm">
-                  <FaShieldAlt className="w-4 h-4 text-indigo-600 shrink-0" />
-                  <span>10+ Years Experience</span>
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 bg-white/80 backdrop-blur-sm px-2.5 sm:px-3 py-1.5 rounded-xl sm:rounded-full border border-gray-200 shadow-sm text-center sm:text-left">
+                  <FaShieldAlt className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-600 shrink-0" />
+                  <span className="truncate">10+ Years Experience</span>
                 </div>
-                <div className="flex items-center gap-1.5 bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-full border border-gray-200 shadow-sm">
-                  <FaCheckCircle className="w-4 h-4 text-blue-600 shrink-0" />
-                  <span>Multi-Country Support</span>
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 bg-white/80 backdrop-blur-sm px-2.5 sm:px-3 py-1.5 rounded-xl sm:rounded-full border border-gray-200 shadow-sm text-center sm:text-left">
+                  <FaCheckCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 shrink-0" />
+                  <span className="truncate">Multi-Country Support</span>
                 </div>
               </div>
             </div>
