@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from 'react';
 import { BiSupport, BiCheckShield } from 'react-icons/bi';
@@ -62,8 +62,8 @@ const FormComponent = ({ from, fromCategory, redirectPath, compact = false }) =>
     "Tourist Visa",
     "Business Visa",
     "End-to-End Visa Assistance",
-    "Dummy Hotel Booking",
-    "Dummy Flight Booking"
+    "Hotel Booking Assistance",
+    "Flight Reservation Assistance"
   ];
 
   const countries = [

@@ -22,7 +22,6 @@ const Footer = () => {
     { name: "Visa", href: "/services" },
     { name: "Study Abroad", href: "/services/study-abroad" },
     {name: "Overseas Education", href: "/services/overseas-education"},
-    { name: "Dummy Tickets", href: "/services/dummy-ticket-booking" },
     {name: "English Proficiency Test", href: "/services/english-proficiency-test"},
     {name: "Foreign Exchange", href: "/services/foreign-exchange"},
     {name: "Passport Services", href: "/services/passport-services"},

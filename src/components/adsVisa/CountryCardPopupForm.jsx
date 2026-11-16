@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
@@ -48,8 +48,8 @@ const CountryCardPopupForm = ({ isOpen, onClose, selectedCountry, countryImage, 
     "Tourist Visa",
     "Business Visa",
     "End-to-End Visa Assistance",
-    "Dummy Hotel Booking",
-    "Dummy Flight Booking",
+    "Hotel Booking Assistance",
+    "Flight Reservation Assistance",
   ];
 
   const countries = [

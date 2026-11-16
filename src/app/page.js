@@ -34,6 +34,18 @@ const FeedbackReviewComponent = dynamic(
 const VideoTestimonial = dynamic(() => import("../components/home/VideoTestimonial"), {
   loading: () => skeletonBlock("360px")
 });
+const InstagramReelsSection = dynamic(
+  () => import("../components/home/InstagramReelsSection"),
+  {
+    loading: () => skeletonBlock("400px")
+  }
+);
+const YouTubeVideosSection = dynamic(
+  () => import("../components/home/YouTubeVideosSection"),
+  {
+    loading: () => skeletonBlock("400px")
+  }
+);
 const BlogComponent = dynamic(() => import("../components/home/BlogComponent"), {
   loading: () => skeletonBlock("320px")
 });
@@ -62,6 +74,8 @@ export default function Home() {
         <div className="absolute top-20 left-0 bg-gradient-to-br from-blue-200 via-white to-white blur-2xl bg-opacity-60   w-full  h-[500px] -z-10"> </div>
       </div>
       <VideoTestimonial />
+      <InstagramReelsSection />
+      <YouTubeVideosSection />
       {/* <FeedbackReviewComponent /> */}
       <BlogComponent />
       <div className="bg-gradient-to-br from-blue-900 via-blue-700 to-blue-500">

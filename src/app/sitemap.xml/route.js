@@ -117,12 +117,6 @@ function getStaticUrls() {
       priority: 0.8,
     },
     {
-      url: `${CONFIG.baseUrl}/services/dummy-ticket-booking`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
       url: `${CONFIG.baseUrl}/services/english-proficiency-test`,
       lastModified: new Date(),
       changeFrequency: 'monthly',

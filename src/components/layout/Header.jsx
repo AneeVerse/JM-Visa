@@ -16,7 +16,6 @@ const Header = () => {
     // { name: "About", href: "/about" },npm
     { name: "Visa", href: "/services" },
     { name: "Study Abroad", href: "/services/study-abroad" },
-    // {name: "Dummy Bookings", href: "/services/dummy-ticket-booking"},
     { name: "Countries", href: "/country" },
     // { name: "Franchise", href: "/franchise" },
     { name: "Blog", href: "/blog" },

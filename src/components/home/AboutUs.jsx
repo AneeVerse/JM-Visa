@@ -18,7 +18,7 @@ const points = [
   },
   {
     icon: "📋",
-    title: "Fast processing, 99% visa approval rate",
+    title: "Fast processing, highest visa approval rate",
     description:
       "Provide accurate information and complete your visa application seamlessly.",
   },

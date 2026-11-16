@@ -70,12 +70,6 @@ const VisaCategories = () => {
       description: "Get expert guidance for your study abroad journey.",
     },
     {
-      title: "Dummy Booking",
-      image: "/images/dummy-ticket-booking.png",
-      url: "/dummy-ticket-booking",
-      description: "Book dummy tickets for visa applications with ease.",
-    },
-    {
       title: "English Proficiency Test",
       image: "/images/english-proficiency-test.png",
       url: "/english-proficiency-test",

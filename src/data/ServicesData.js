@@ -156,40 +156,6 @@ const services = [
     },
   },
   {
-    title: "Dummy Booking",
-    description: "Book dummy tickets and hotel reservations for visa processing.",
-    image: "/images/dummy-ticket-booking.png",
-    url: "/dummy-ticket-booking",
-    content: {
-      overview: "Our Dummy Booking service provides verified itineraries and hotel reservations for visa processing without actual bookings.",
-      highlights: [
-        "Genuine ticket confirmations for visa applications.",
-        "Verified hotel reservations for travel plans.",
-        "Cost-effective solutions for travel requirements.",
-        "Flexible dates for rescheduling as needed.",
-        "Quick turnaround times."
-      ],
-      faqs: [
-        {
-          "question": "Are dummy tickets acceptable for visa processing?",
-          "answer": "Yes, they are widely accepted as proof of travel plans."
-        },
-        {
-          "question": "Can I convert a dummy ticket into a real booking?",
-          "answer": "No, a dummy ticket is only for visa processing purposes."
-        },
-        {
-          "question": "Are dummy hotel reservations necessary for visa applications?",
-          "answer": "Many visa applications require proof of accommodation, and dummy hotel reservations serve this purpose."
-        },
-        {
-          "question": "How long does it take to receive a dummy hotel reservation?",
-          "answer": "Our team provides dummy hotel reservations within 24 hours."
-        }
-      ]
-    }
-  },  
-  {
     title: "English Proficiency Test",
     description: "Prepare for TOEFL, IELTS, and more.",
     image: "/images/english-proficiency-test.png",

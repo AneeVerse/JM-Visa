@@ -106,7 +106,6 @@ module.exports = {
       '/services/business-visa',
       '/services/residence-visa',
       '/services/overseas-education',
-      '/services/dummy-ticket-booking',
       '/services/english-proficiency-test',
       '/services/foreign-exchange',
       '/services/passport-services',
