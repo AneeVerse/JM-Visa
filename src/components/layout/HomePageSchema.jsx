@@ -12,7 +12,7 @@ const HomePageSchema = () => {
         "url": "https://www.jmvisaservices.com",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://www.jmvisaservices.com/logo/logo.png",
+          "url": "https://www.jmvisaservices.com/logo/jm-visa-logo.png",
           "width": 600,
           "height": 60
         },

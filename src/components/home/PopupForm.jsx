@@ -213,14 +213,21 @@ const PopupForm = () => {
         pauseOnHover
       />
 
-      <div className="fixed inset-0 bg-black/30 backdrop-blur-[4px] bg-opacity-20 z-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-xl shadow-2xl overflow-hidden max-w-4xl w-full flex flex-col lg:flex-row">
+      <div
+        className="fixed inset-0 bg-black/30 backdrop-blur-[4px] bg-opacity-20 z-50 flex items-center justify-center p-4"
+        onClick={closePopup}
+      >
+        <div
+          className="relative bg-white rounded-xl shadow-2xl overflow-hidden max-w-4xl w-full flex flex-col lg:flex-row"
+          onClick={(e) => e.stopPropagation()}
+        >
           {/* Close Button */}
           <button
             onClick={closePopup}
-            className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 focus:outline-none z-10"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 hover:text-black border border-gray-300 transition-colors shadow-sm focus:outline-none cursor-pointer"
+            aria-label="Close popup"
           >
-            <BiX className="text-2xl md:text-4xl bg-white rounded-full p-1" />
+            <BiX className="text-xl sm:text-2xl" />
           </button>
 
           {/* Left Section - Blue Theme */}

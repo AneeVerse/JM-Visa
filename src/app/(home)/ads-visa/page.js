@@ -71,7 +71,7 @@ const AdsVisaPage = () => {
 
               <div className="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-8 flex flex-col items-center justify-center text-white text-center min-h-[220px] shadow-lg">
                 <Image
-                  src="/logo/logo.png"
+                  src="/logo/jm-visa-logo.png"
                   alt="JM Visa Logo"
                   width={90}
                   height={90}

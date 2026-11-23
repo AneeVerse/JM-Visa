@@ -163,7 +163,7 @@ const InstagramReelsSection = () => {
             {/* Circular Logo Avatar */}
             <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-gray-200/80 bg-white shadow-sm flex items-center justify-center p-1.5 flex-shrink-0">
               <Image
-                src="/logo/logo.png"
+                src="/logo/jm-visa-logo.png"
                 alt="JM Visa Services"
                 width={40}
                 height={40}
@@ -296,7 +296,7 @@ const InstagramReelsSection = () => {
                         {/* Circular Avatar */}
                         <div className="w-7 h-7 rounded-full bg-white p-0.5 flex-shrink-0 shadow-md">
                           <Image
-                            src="/logo/logo.png"
+                            src="/logo/jm-visa-logo.png"
                             alt="JM Visa"
                             width={24}
                             height={24}

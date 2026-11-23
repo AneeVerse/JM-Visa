@@ -32,16 +32,17 @@ const Header = () => {
         {/* Logo */}
         <Link
           href={"/"}
-          className="text-2xl flex flex-row items-center gap-2 font-bold tracking-wide"
+          className="flex items-center"
         >
           <Image
             src="/logo/logo.png"
-            alt="JM VISA"
-            width={35}
-            height={35}
-            className="object-cover"
+            alt="JM VISA SERVICES"
+            width={75}
+            height={75}
+            className="h-[62px] sm:h-[68px] w-auto object-contain"
+            priority
+            unoptimized
           />
-          <span className="text-white">JM VISA</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -87,17 +88,18 @@ const Header = () => {
         {/* Sidebar Logo */}
         <Link
           href={"/"}
-          className="text-2xl mb-6 flex flex-row items-center gap-2 font-bold tracking-wide"
+          className="mb-6 flex items-center bg-blue-950/90 p-2 rounded-xl shadow-sm"
           onClick={toggleSidebar}
         >
           <Image
             src="/logo/logo.png"
-            alt="JM VISA"
-            width={35}
-            height={35}
-            className="object-cover"
+            alt="JM VISA SERVICES"
+            width={75}
+            height={75}
+            className="h-[55px] sm:h-[60px] w-auto object-contain"
+            priority
+            unoptimized
           />
-          <span className="text-gray-900">JM VISA</span>
         </Link>
 
         {/* Sidebar Links */}

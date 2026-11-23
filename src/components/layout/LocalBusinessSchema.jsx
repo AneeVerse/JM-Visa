@@ -10,7 +10,7 @@ const LocalBusinessSchema = () => {
       "image": "https://www.jmvisaservices.com/images/jm-banner.jpg",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.jmvisaservices.com/logo/logo.png",
+        "url": "https://www.jmvisaservices.com/logo/jm-visa-logo.png",
         "width": 600,
         "height": 60
       },
